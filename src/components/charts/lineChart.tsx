@@ -2,17 +2,17 @@ import { Card } from "@/components/ui/card";
 import {
   CartesianGrid,
   Line,
-  LineChart,
+  LineChart as RechartsLineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
 } from "recharts";
-interface LineChartProps {
+interface LineChartProps<T extends Record<string, string | number>> {
   title: string;
-  data: Record<string, string | number>[];
-  dataKey1: string;
+  data: T[];
+  dataKey1: Extract<keyof T, string>;
 }
-export default function chart({ title, data, dataKey1 }: LineChartProps) {
+export default function LineChart<T extends Record<string, string | number>>({ title, data, dataKey1 }: LineChartProps<T>) {
   return (
     <Card className="my-0">
       <div className="mb-6 flex items-center justify-between gap-3">
@@ -23,7 +23,7 @@ export default function chart({ title, data, dataKey1 }: LineChartProps) {
         </span>
       </div>
       <ResponsiveContainer width="100%" height={280}>
-        <LineChart
+        <RechartsLineChart
           data={data}
           margin={{ top: 10, right: 15, left: 15, bottom: 10 }}
         >
@@ -58,7 +58,7 @@ export default function chart({ title, data, dataKey1 }: LineChartProps) {
             }}
             labelStyle={{ color: "var(--foreground)" }}
           />
-        </LineChart>
+        </RechartsLineChart>
       </ResponsiveContainer>
     </Card>
   );

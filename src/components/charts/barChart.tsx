@@ -1,31 +1,33 @@
 import {
   Bar,
-  BarChart,
+  BarChart as RechartsBarChart,
   Legend,
   ResponsiveContainer,
   XAxis,
   YAxis,
 } from "recharts";
-interface BarChartProps {
+interface BarChartProps<T extends Record<string, string | number>> {
   title: string;
-  data: Record<string, string | number>[];
-  dataKey: string;
-  XAxisDataKey: string;
+  data: T[];
+  dataKey: Extract<keyof T, string>;
+  XAxisDataKey: Extract<keyof T, string>;
   fill: string;
 }
 
-export default function barChart({
+const compactNumberFormatter = new Intl.NumberFormat("fa-IR", { notation: "compact" });
+
+export default function BarChart<T extends Record<string, string | number>>({
   title,
   data,
   dataKey,
   XAxisDataKey,
   fill,
-}: BarChartProps) {
+}: BarChartProps<T>) {
   return (
     <>
       <h2 className="mb-5 text-sm font-semibold">{title}</h2>
       <ResponsiveContainer width="100%" height={280}>
-        <BarChart
+        <RechartsBarChart
           width={150}
           height={40}
           data={data}
@@ -52,14 +54,10 @@ export default function barChart({
             axisLine={false}
             tickLine={false}
             width={45}
-            tickFormatter={(value: number) =>
-              new Intl.NumberFormat("fa-IR", { notation: "compact" }).format(
-                value,
-              )
-            }
+            tickFormatter={(value: number) => compactNumberFormatter.format(value)}
           />
           <Legend />
-        </BarChart>
+        </RechartsBarChart>
       </ResponsiveContainer>
     </>
   );

@@ -10,7 +10,7 @@ export interface TableRowAction<T> {
   props: (row: T) => Pick<ButtonHTMLAttributes<HTMLButtonElement>, "onClick" | "disabled">;
 }
 
-export interface TableRowActionsProps<T> {
+interface TableRowActionsProps<T> {
   actions: TableRowAction<T>[];
   row: T;
 }

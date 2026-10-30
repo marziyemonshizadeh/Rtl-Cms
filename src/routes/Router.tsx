@@ -1,23 +1,17 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "@/App";
-import Comments from "@/pages/Comments/CommentsPage";
-import Discounts from "@/pages/Discounts/DiscountsPage";
-import Home from "@/pages/home/home";
-import Orders from "@/pages/Orders/OrdersPage";
-import ProductsPage from "@/pages/Products/ProductsPage";
-import Users from "@/pages/Users/UsersPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
-      { path: "/", element: <Home /> },
-      { path: "comments", element: <Comments /> },
-      { path: "discount", element: <Discounts /> },
-      { path: "orders", element: <Orders /> },
-      { path: "users", element: <Users /> },
-      { path: "products", element: <ProductsPage /> },
+      { path: "/", lazy: async () => ({ Component: (await import("@/pages/home/home")).default }) },
+      { path: "comments", lazy: async () => ({ Component: (await import("@/pages/Comments/CommentsPage")).default }) },
+      { path: "discount", lazy: async () => ({ Component: (await import("@/pages/Discounts/DiscountsPage")).default }) },
+      { path: "orders", lazy: async () => ({ Component: (await import("@/pages/Orders/OrdersPage")).default }) },
+      { path: "users", lazy: async () => ({ Component: (await import("@/pages/Users/UsersPage")).default }) },
+      { path: "products", lazy: async () => ({ Component: (await import("@/pages/Products/ProductsPage")).default }) },
     ],
   },
 ]);

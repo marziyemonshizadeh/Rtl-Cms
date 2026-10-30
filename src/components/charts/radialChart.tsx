@@ -4,17 +4,17 @@ import {
   RadialBarChart,
   ResponsiveContainer,
 } from "recharts";
-interface RadialChartProps {
+interface RadialChartProps<T extends Record<string, string | number>> {
   title: string;
-  data: Record<string, string | number>[];
-  dataKey: string;
+  data: T[];
+  dataKey: Extract<keyof T, string>;
 }
 
-export default function RadialChart({
+export default function RadialChart<T extends Record<string, string | number>>({
   title,
   data,
   dataKey,
-}: RadialChartProps) {
+}: RadialChartProps<T>) {
   return (
     <>
       <h2 className="mb-5 text-sm font-semibold">{title}</h2>

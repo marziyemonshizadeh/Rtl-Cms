@@ -7,13 +7,5 @@ const apiRequests = axios.create({
     Auth: "Bearer Token",
   },
 });
-apiRequests.interceptors.request.use(
-  (config) => {
-    return config;
-  },
-  (err) => {
-    console.log("Err", err);
-    return Promise.reject(err);
-  }
-);
+
 export default apiRequests;

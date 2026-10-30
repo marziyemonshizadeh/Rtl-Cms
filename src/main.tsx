@@ -9,7 +9,10 @@ import "./index.css";
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <RouterProvider
+        router={router}
+        fallbackElement={<p role="status" className="p-6 text-center text-muted-foreground">در حال بارگذاری...</p>}
+      />
     </Provider>
   </React.StrictMode>
 );
