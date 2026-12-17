@@ -9,6 +9,8 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "docker:dev": "docker compose -f docker-compose.yml up --build --renew-anon-volumes",
+    "docker:lint": "docker compose -f docker-compose.yml exec app npm run lint",
+    "docker:build": "docker compose -f docker-compose.yml exec app npm run build",
     "docker:dev:down": "docker compose -f docker-compose.yml down"
   },
   "dependencies": {
