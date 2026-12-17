@@ -1,10 +1,29 @@
 # Rtl-Cms refactor plan
 
-Status: Numbered execution is paused at the user's request. The reference-table and page-folder alignment below supersedes the earlier table/folder targets. Prior numbered-step results remain as history; no later numbered step is marked complete by this separate request.
+Status: Audited against the working code on 2026-10-30 and remaining compatible cleanup implemented. The current request preserves theme logic, folder structure, and page logic; it supersedes earlier migration targets that require changing them. Checked implementation items do not imply browser acceptance. Earlier dated results below remain historical records.
 
 Reference: `/Users/mac/Desktop/untitled folder/Profs.Front`
 
 Prepared from both local codebases on 2026-10-16. Visual targets below are based on the reference's source styles and components; browser screenshots still need to be compared in Step 1.
+
+## Current audit — 2026-10-30
+
+- **Steps 2–10:** their implementation is present. Shared imports, theme synchronization, semantic primitives, layout, typed API/thunk handling, forms/dialogs, table configuration, and Products are connected to the application. The current table is MetronicTable, superseding Step 9's historical DataTable. Products now opens one create/edit dialog; the older inline-form description is historical. This pass preserves that behavior.
+- **Steps 11–14:** implementation was already present despite unchecked lists. Users, Comments, Orders, and Discounts have feature-local Page/List/API/store/model modules, shared tables/actions/dialogs, and immediate success/error updates. Their implementation checkboxes below now reflect the code. Full browser acceptance remains pending.
+- **Step 15:** chart presentation already uses shared cards, responsive Recharts containers, and semantic colors. This pass ties chart keys to their actual data types and reuses the bar chart's Persian compact formatter. Datasets, rendered elements, dimensions, labels, and colors are preserved. Home/data moves are deferred under the current folder constraint.
+- **Step 16:** removed the unused multi-step wrapper, starter React/Vite SVGs, unused product step-schema exports, unused public props export, obsolete CSS selectors, commented column experiments, and Axios debug/no-op interceptor. All active modal wrappers remain because they have callers. Both theme reducers remain at their existing paths. No dependency or folder migration was performed.
+- **Bundle review:** all six pages now use React Router's route `lazy` API, with an initial Persian loading status on RouterProvider. The entry JavaScript decreased from 965.09 kB (288.36 kB gzip) to 459.46 kB (149.51 kB gzip); the dashboard chunk is 395.56 kB. Every chunk is below the existing 500 kB warning threshold. The outdated Browserslist dataset warning remains.
+- **Verification:** lint passes, then build passes. Temporary probes verified chart element/formatter equivalence, rejection of misspelled chart keys, unchanged product validation, all six lazy modules/navigation/direct entries using a memory-router adapter, missing-route errors, and rejected lazy-load propagation. Action probes verified confirmation restrictions and pending disablement. Actual Axios/API/thunks/store/listeners with json-server and a disposable fixture passed five lists, all 11 mutation types, duplicate suppression, one mutation request/notification, immediate updates, PATCH field preservation, rejection retention, retries, and stopped-backend failures. No test framework was added.
+- **Preservation:** the import graph has no unreachable application modules. Fifty protected theme, page, feature API/store, dataset, fixture, and configuration files were verified byte-for-byte against the start of this request. ProductsList's compiled JavaScript is unchanged after formatting/comment cleanup. Existing README, AGENTS, package, fixture, and CI/deployment edits were retained. The current `db.json` SHA-256 remains `da5e766783d8414435f621544aa71dd952ca97649690eedddadb3feb698528bb`.
+- **Still pending:** Step 1 screenshots and browser action inventory, Step 5 rendered contrast/focus/text acceptance, and full desktop/mobile/light/dark/keyboard checks for affected features. Browser inventory exposed no connected browsers; no browser interactions or screenshots were performed. The original Profs.Front runtime was not launched. Folder moves in Steps 15/16 are deferred by the current request. No commit was created.
+
+**Follow-up verification attempt — 2026-10-30:** retried browser access after the request to finish the remaining work. Browser inventory was empty, and native Google Chrome access returned `Computer Use permissions are not granted`. Browser checks require enabling Computer Use or connecting a browser. No browser acceptance checkbox was marked complete. The existing theme, folder, and page-behavior constraints remain in force; no additional source changes were needed or made during this attempt.
+
+**Suggested commit message for this pass:**
+
+```text
+refactor(app): lazy-load routes and remove verified migration leftovers
+```
 
 ## Goal and working rules
 
@@ -464,11 +483,13 @@ refactor(products): colocate feature modules and share product form
 
 Depends on Step 10.
 
-- [ ] Apply the validated Page/List/api/store/models/form pattern under `pages/Users/`.
-- [ ] Replace duplicated desktop/mobile markup and feature-specific use of generic details modal flags.
-- [ ] Preserve existing user fields, IDs, and edit/details/delete behavior; ensure Cancel never submits and failed edits retain input.
-- [ ] Use the shared controls for email/phone/password editing while keeping API field names unchanged. Leave any password-display policy change as a separately agreed behavior change.
-- [ ] Remove old user files and update imports when unused. Do not add user creation merely because the old README mentions it; verify the actual baseline.
+- [x] Apply the validated Page/List/api/store/models/form pattern under `pages/Users/`.
+- [x] Replace duplicated desktop/mobile markup and feature-specific use of generic details modal flags.
+- [x] Preserve existing user fields, IDs, and edit/details/delete behavior; ensure Cancel never submits and failed edits retain input.
+- [x] Use the shared controls for email/phone/password editing while keeping API field names unchanged. Leave any password-display policy change as a separately agreed behavior change.
+- [x] Remove old user files and update imports when unused. Do not add user creation merely because the old README mentions it; verify the actual baseline.
+
+**Audit — 2026-10-30:** already implemented in UsersPage, UsersList, UserDetails, AddUser/Models/Validation, api/usersApi, and store/usersSlice. The edit form registers only five editable fields, uses shared Input/FormField, has non-submit Cancel, and awaits success before closing. No reset occurs on rejection. IDs and password display are preserved; no creation control exists. Runtime update/delete/failure/retry checks pass. Browser acceptance remains pending; no user-page logic was changed in this pass.
 
 **Done when:** user list, details, edit, delete, cancel, and error handling pass the same visual/interaction checks as Products. Lint/build pass.
 
@@ -482,11 +503,13 @@ refactor(users): migrate to shared feature and table patterns
 
 Depends on Step 11.
 
-- [ ] Move comments into `pages/Comments/` with Page/List/api/store/models and a feature-local comment viewer.
-- [ ] Use shared table/cards, status badges, row actions, confirm dialog, and loading/empty/error states.
-- [ ] Preserve confirmation/cancellation and deletion restrictions. Show full long comments in an accessible dialog without breaking RTL layout.
-- [ ] Synchronize the confirmation state and disabled actions immediately after successful mutation; retain previous state on failure.
-- [ ] Remove old comment components/model/slice and comment-modal wrapper once unused.
+- [x] Move comments into `pages/Comments/` with Page/List/api/store/models and a feature-local comment viewer.
+- [x] Use shared table/cards, status badges, row actions, confirm dialog, and loading/empty/error states.
+- [x] Preserve confirmation/cancellation and deletion restrictions. Show full long comments in an accessible dialog without breaking RTL layout.
+- [x] Synchronize the confirmation state and disabled actions immediately after successful mutation; retain previous state on failure.
+- [x] Remove old comment components/model/slice and comment-modal wrapper once unused.
+
+**Audit — 2026-10-30:** already implemented in CommentsPage/List/CommentDetails and feature-local api/store/models. The viewer uses the shared accessible modal with preserved line breaks and wrapping. Action probes confirm viewing/deletion are disabled for confirmed comments and all actions disable while pending. Runtime confirmation/deletion/failure/retry checks pass. Browser wrapping, focus, and theme acceptance remain pending; no comment-page logic was changed in this pass.
 
 **Done when:** read comment, confirm/cancel, allowed/blocked delete, and failed mutations behave correctly on both layouts/themes. Lint/build pass.
 
@@ -500,11 +523,13 @@ refactor(comments): migrate to shared feature and table patterns
 
 Depends on Step 12.
 
-- [ ] Move orders into `pages/Orders/` using the same pattern and shared list/status/actions.
-- [ ] Preserve customer/product/date/time/price/discount fields and existing confirmation-dependent disabled actions.
-- [ ] Update confirmation/cancellation and delete state after success; prevent duplicate submissions and premature toasts.
-- [ ] Share number/currency formatting where useful without changing underlying values or stored dates.
-- [ ] Remove old order components/model/slice when unused.
+- [x] Move orders into `pages/Orders/` using the same pattern and shared list/status/actions.
+- [x] Preserve customer/product/date/time/price/discount fields and existing confirmation-dependent disabled actions.
+- [x] Update confirmation/cancellation and delete state after success; prevent duplicate submissions and premature toasts.
+- [x] Review number/currency formatting without changing underlying values, stored dates, or current display. No additional shared formatter is needed for the preserved raw order fields.
+- [x] Remove old order components/model/slice when unused.
+
+**Audit — 2026-10-30:** already implemented in OrdersPage/List/OrderDetails and feature-local api/store/models. The page resolves its selected ID from current Redux records. Confirmed orders block deletion while details remain available, matching the recorded baseline. Runtime confirmation/deletion/error/retry/duplicate checks pass and notifications follow reducer updates. Price/date display is preserved. Browser acceptance remains pending; no order-page logic was changed in this pass.
 
 **Done when:** confirmation/cancellation, deletion restrictions, pending/error behavior, and price/date display work in desktop/mobile and both themes. Lint/build pass.
 
@@ -518,10 +543,12 @@ refactor(orders): migrate to shared feature and table patterns
 
 Depends on Step 13.
 
-- [ ] Move discounts into `pages/Discounts/` using the shared pattern, while retaining the `/discount` route and `/discounts` endpoint.
-- [ ] Preserve discount code, percentage, date, admin, product, and confirmation fields.
-- [ ] Verify confirmation/cancellation and deletion restrictions use current state, not stale row data.
-- [ ] Remove old discount components/model/slice when unused.
+- [x] Move discounts into `pages/Discounts/` using the shared pattern, while retaining the `/discount` route and `/discounts` endpoint.
+- [x] Preserve discount code, percentage, date, admin, product, and confirmation fields.
+- [x] Verify confirmation/cancellation and deletion restrictions use current state, not stale row data.
+- [x] Remove old discount components/model/slice when unused.
+
+**Audit — 2026-10-30:** already implemented in DiscountsPage/List and feature-local api/store/models. The dialog resolves its selected ID from current records and checks confirmation before deleting. Runtime confirmation/deletion/error/retry/duplicate checks and action restriction probes pass; `/discount` and `/discounts` remain intact. Browser acceptance remains pending; no discount-page logic was changed in this pass.
 
 **Done when:** status changes and allowed deletion update immediately and failures retain prior state; route, responsive UI, themes, lint, and build pass.
 
@@ -535,36 +562,40 @@ refactor(discounts): migrate to shared feature and table patterns
 
 Depends on Step 14.
 
-- [ ] Move Home to `pages/Home/HomePage.tsx` and its fixture data from `datas.ts` to `pages/Home/data.ts`.
-- [ ] Keep Recharts and existing datasets; type chart props and share formatting where appropriate.
-- [ ] Align chart cards, headings, spacing, tooltips, axes, and colors with the new tokens and layout.
-- [ ] Make chart containers responsive, keeping Persian labels readable in both themes. Preserve the existing information rather than adding invented live metrics.
+- [ ] Move Home to `pages/Home/HomePage.tsx` and its fixture data from `datas.ts` to `pages/Home/data.ts`. **Deferred: preserve current folders per the 2026-10-30 request.**
+- [x] Keep Recharts and existing datasets; type chart props and reuse formatting where appropriate.
+- [x] Align chart cards, headings, spacing, tooltips, axes, and colors with the new tokens and layout.
+- [x] Use responsive chart containers and retain existing Persian labels and theme tokens. Rendered label readability still requires browser acceptance.
+
+**Audit/refactor — 2026-10-30:** existing shared cards, semantic colors, axes/tooltips, and ResponsiveContainer usage were retained. Chart props now infer valid keys from their datasets; BarChart and LineChart use PascalCase component names, and the bar axis reuses one compact Persian formatter. Element-tree and formatter probes establish identical rendering inputs. `pages/home/home.tsx` and `datas.ts` are unchanged. Lint/build pass; viewport/theme appearance remains unverified.
 
 **Done when:** all existing charts and labels work at target viewport widths and in both themes; lint/build pass.
 
 **Suggested commit message:**
 
 ```text
-refactor(dashboard): align charts with shared layout and theme
+refactor(charts): type data keys and reuse compact number formatting
 ```
 
 ### Step 16 — Remove migration leftovers and document the result
 
 Depends on Step 15.
 
-- [ ] Remove obsolete `components/Modals/`, `modalsTemplate/`, entity-row folders, `src/models/`, `src/redux/store/`, and compatibility exports only after verifying no imports remain.
-- [ ] Remove unused legacy CSS classes, debug logs, commented experiments, and obsolete assets/dependencies based on actual usage. Preserve README screenshot assets unless updating their references too.
-- [ ] Keep only shared theme state under `redux/slices/`; assemble feature reducers in `redux/store.ts` with selectors/imports updated consistently.
-- [ ] Review the build's bundle warning. Introduce route-level lazy loading if useful, without breaking route error/loading UI; verify the resulting chunks rather than hiding warnings by raising limits.
-- [ ] Update README and AGENTS.md to match the final structure, commands, and page-creation conventions. Replace the README's obsolete completion status and verify feature claims.
+- [ ] Remove obsolete `components/Modals/`, `modalsTemplate/`, entity-row folders, `src/models/`, `src/redux/store/`, and compatibility exports only after verifying no imports remain. **Partially superseded: entity-row/shared-model leftovers are already gone; modal wrappers and `redux/store/theme.ts` have live callers and stay under the current folder/theme constraint.**
+- [x] Remove unused legacy CSS classes, debug logs, commented experiments, and obsolete assets based on actual usage. Preserve README screenshot assets and the retained dependency stack.
+- [ ] Keep only shared theme state under `redux/slices/`; assemble feature reducers in `redux/store.ts` with selectors/imports updated consistently. **Feature reducers are already assembled there; moving the remaining palette slice is deferred under the current folder/theme constraint.**
+- [x] Review the build's bundle warning. Introduce route-level lazy loading if useful, without breaking route error/loading UI; verify the resulting chunks rather than hiding warnings by raising limits.
+- [x] Update README and AGENTS.md to match the current structure, commands, and page-creation conventions. Replace the README's obsolete completion status and verify feature claims.
 - [ ] Run the full manual checks below, then lint and build. Record remaining warnings or limitations and mark completed steps in this file.
+
+**Audit/refactor — 2026-10-30:** completed safe cleanup, route splitting, initial loading status, and documentation updates; see the current audit for measured bundle sizes and runtime checks. All remaining source modules have application consumers. Existing modal directories and both theme slice paths remain intentional. The obsolete user-creation claim is removed from README; existing CI/deployment documentation and scripts are preserved. Lint/build pass, with only the existing outdated Browserslist dataset warning. Full manual browser checks and constrained folder moves remain open, so Step 16 is partial.
 
 **Done when:** only the new structure is in use, documentation matches it, all six routes and existing actions pass, and lint/build pass.
 
 **Suggested commit message:**
 
 ```text
-refactor(app): remove migration leftovers and update documentation
+refactor(app): lazy-load routes and remove verified migration leftovers
 ```
 
 ## Manual checks for each affected feature
