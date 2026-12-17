@@ -1,49 +1,62 @@
-const http = require("http");
-const url = require("url");
+const express = require("express");
+const app = express()
 require("dotenv").config();
 
 const bookController = require("./controllers/bookController");
 const userController = require("./controllers/userController");
 const rentController = require("./controllers/rentController"); 
 
-const server = http.createServer((req, res) => {
-  if (req.method === "GET" && eq.url.startsWith("/api/users")) {
-    const parsedUrl = url.parse(req.url, true);
-  
-    if (parsedUrl.query.id) {
-      userController.getOne(req, res);      // /api/users?id=abc
-    } else {
-      userController.getAll(req, res);      // /api/users
-    }
-  } else if (req.method === "GET" && req.url.startsWith("/api/books")) {
-    const parsedUrl = url.parse(req.url, true);
-  
-    if (parsedUrl.query.id) {
-      bookController.getOne(req, res);      // /api/books?id=abc
-    } else {
-      bookController.getAll(req, res);      // /api/books
-    }
-  }else if (req.method === "DELETE" && req.url.startsWith("/api/books")) {
-    bookController.removeOne(req, res);
-  } else if (req.method === "POST" && req.url === "/api/books") {
-    bookController.createOne(req,res)
-  } else if (req.method === "PUT" && req.url.startsWith("/api/books/back")) {
-    bookController.backOne(req, res);
-  } else if (req.method === "PUT" && req.url.startsWith("/api/books")) {
-    bookController.updateOne(req, res);  
-  } else if (req.method === "POST" && req.url === "/api/users") {
-    userController.createOne(req,res)
-  } else if (req.method === "PUT" && req.url.startsWith("/api/users/upgrade")) {
-    userController.upgradeUserRoleOne(req, res);
-  } else if (req.method === "PUT" && req.url.startsWith("/api/users")) {
-    userController.updateOne(req, res);  
-  } else if (req.method === "POST" && req.url === "/api/books/rent") {
-    rentController.createOne(req, res);
-  } else if (req.method === "GET" && req.url === "/api/rents") {
-    rentController.getAll(req, res); 
+// users
+app.get("/api/users",(req,res)=>{
+  if(req.query.id){
+    userController.getOne(req, res);
+  }else{
+    userController.getAll(req, res);
   }
-});
+})
+app.post("/api/users",(req,res)=>{
+  userController.createOne(req,res)
+})
+app.put("/api/users",(req,res)=>{
+  bookController.updateOne(req, res);  
+})
+app.put("/api/users/upgrade",(req,res)=>{
+  userController.upgradeUserRoleOne(req, res);
+})
+app.delete("/api/users",(req,res)=>{
+  userController.removeOne(req, res);
+})
 
-server.listen(process.env.PORT, () => {
-  console.log(`Server Rinning On Port ${process.env.PORT}`);
-});
+// books
+app.get("/api/books",(req,res)=>{
+  if(req.query.id){
+    bookController.getOne(req, res);
+  }else{
+    bookController.getAll(req, res);
+  }
+})
+app.post("/api/books",(req,res)=>{
+  bookController.createOne(req,res)
+})
+app.put("/api/books",(req,res)=>{
+  bookController.updateOne(req, res);  
+})
+app.put("/api/books/back",(req,res)=>{
+  bookController.backOne(req, res);
+})
+app.delete("/api/books",(req,res)=>{
+  bookController.removeOne(req, res);
+})
+
+// rents
+app.get("/api/rents",(req,res)=>{
+  rentController.getAll(req, res);
+})
+app.post("/api/books/rent",(req,res)=>{
+  rentController.createOne(req, res);
+})
+
+
+app.listen(4000,()=>{
+  console.log("server run on port 3000");
+})

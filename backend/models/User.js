@@ -34,8 +34,6 @@ const createUserModel = async (reqBody) => {
   const usersCollection = db.collection("users");
   const result = await usersCollection.insertOne(reqBody);
 
-  console.log("add result ---------", result);
-
   if (result.insertedId) {
     return { message: "New User Added Successfully", id: result.insertedId };
   } else {
@@ -90,7 +88,6 @@ const remove = async (userID) => {
   const db = await dbConnection();
   const usersCollection = db.collection("users");
   const result = await usersCollection.deleteOne({ _id: new ObjectId(userID) });
-  console.log("remove result ---------", result);
 
   if (result.deletedCount) {
     return { message: "User Removed Successfully" };
