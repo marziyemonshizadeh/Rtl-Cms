@@ -1,0 +1,1 @@
+import{j as s,c as p}from"./index-a67e8fe5.js";const r={approved:"badge-approved",pending:"badge-pending"};function t({variant:a,className:n,...e}){return s.jsx("span",{className:p(r[a],n),...e})}export{t as B};
