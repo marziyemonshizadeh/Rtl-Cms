@@ -218,14 +218,14 @@ For feature changes, follow the existing Page/List/API/store/form ownership, use
 API fields, Persian labels, and confirmation restrictions intact.
 
 ## Screenshots
-![](./src/assets/1.png)
-![](./src/assets/2.png)
-![](./src/assets/3.png)
-![](./src/assets/4.png)
-![](./src/assets/5.png)
-![](./src/assets/6.png)
-![](./src/assets/7.png)
-![](./src/assets/8.png)
+<!-- ![](./src/assets/1.png) -->
+<!-- ![](./src/assets/2.png) -->
+<!-- ![](./src/assets/3.png) -->
+<!-- ![](./src/assets/4.png) -->
+<!-- ![](./src/assets/5.png) -->
+<!-- ![](./src/assets/6.png) -->
+<!-- ![](./src/assets/7.png) -->
+<!-- ![](./src/assets/8.png) -->
 ## Project Status
 
 The CMS is implemented. `REFACTOR_PLAN.md` records the code audit, completed
